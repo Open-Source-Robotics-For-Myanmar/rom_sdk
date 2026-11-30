@@ -53,7 +53,10 @@ rom_add_library(tools
   rom/tools/InStream.cc
   rom/tools/Line.cc
   rom/tools/OutStream.cc
-  rom/tools/Style.cc)
+  rom/tools/Style.cc
+  rom/tools/csv_writer/csv_writer.cc
+  rom/tools/logger/logger.cc
+  )
 target_link_libraries(tools PUBLIC Threads::Threads)
 
 # rom::robotics - namespace rom::robotics.
@@ -77,7 +80,9 @@ install(TARGETS tools robotics intelligence
 # directories and skips private headers under internal/.
 file(GLOB_RECURSE ROM_PUBLIC_HEADERS
   RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
-  CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/rom/*.h)
+  CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/rom/*.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/rom/*.hpp
+  )
 list(FILTER ROM_PUBLIC_HEADERS EXCLUDE REGEX "/internal/")
 foreach(header IN LISTS ROM_PUBLIC_HEADERS)
   get_filename_component(header_dir ${header} DIRECTORY)

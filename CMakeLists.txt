@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16...3.28)
 
 project(rom
-  VERSION 0.1.2
+  VERSION 0.1.3
   DESCRIPTION "ROM Robotics C++17 SDK"
   LANGUAGES CXX)
 
